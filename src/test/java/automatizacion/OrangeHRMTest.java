@@ -69,12 +69,12 @@ public class OrangeHRMTest {
     @Test
     public void testBusquedaDirectorio() {
         realizarLoginExitoso();
-        driver.findElement(By.xpath("//span[text()='Directory']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='Directory']"))).click();
 
         // Ingresar un nombre común en el buscador del directorio
         WebElement searchBox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("input[placeholder='Type for hints...']")));
         searchBox.sendKeys("Peter");
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[type='submit']"))).click();
 
         // Aserción: Validar que se muestre la tarjeta del empleado o el mensaje de resultados
         WebElement recordFound = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".oxd-text--span")));
@@ -84,7 +84,7 @@ public class OrangeHRMTest {
     @Test
     public void testAccederBuzon() {
         realizarLoginExitoso();
-        driver.findElement(By.xpath("//span[text()='Buzz']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='Buzz']"))).click();
 
         // Aserción: Validar que el campo para publicar noticias (Newsfeed) esté presente
         WebElement postInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".oxd-buzz-post-input")));
@@ -94,7 +94,7 @@ public class OrangeHRMTest {
     @Test
     public void testVerInformacionPersonal() {
         realizarLoginExitoso();
-        driver.findElement(By.xpath("//span[text()='My Info']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='My Info']"))).click();
 
         // Aserción: Validar que la URL corresponde a los detalles personales
         boolean isMyInfoPage = wait.until(ExpectedConditions.urlContains("viewPersonalDetails"));
@@ -127,11 +127,11 @@ public class OrangeHRMTest {
     @Test
     public void testBusquedaEmpleadoInexistente() {
         realizarLoginExitoso();
-        driver.findElement(By.xpath("//span[text()='PIM']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[text()='PIM']"))).click();
 
         WebElement searchBox = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//input[@placeholder='Type for hints...'])[1]")));
         searchBox.sendKeys("UsuarioQueNoExiste999");
-        driver.findElement(By.cssSelector("button[type='submit']")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[type='submit']"))).click();
 
         // Aserción: Validar el mensaje de que no se encontraron registros
         WebElement noRecordsMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='No Records Found']")));
